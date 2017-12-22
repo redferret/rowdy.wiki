@@ -59,8 +59,52 @@ func myFunc (a, b)
 .
 ```
 To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
-`print ->myfunc(1, 3), "\n"; // Prints 4.0`
+```
+print ->myfunc(1, 3), "\n"; // Prints 4.0
+```
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
 return a value this is just the result if nothing is returned.
-`print ->noReturn(), "\n"; // Prints null`
+```
+func noReturn ()
+  // do something then don't return anything
+.
+func main()
+  print (->myfunc(1, 3)), "\n";
+  nullValue = ->noReturn();
+  print nullValue, "\n"; // Rowdy will crash if you try to directly print a null from a function call
+.
+.
+```
+
+One last interesting thing Rowdy can do with functions is you can assign functions to other functions which act as pointers. This was not an intentional feature but a result of how the interpreter works. When you define a function
+that function is placed onto the symbol table as a function. The function contains it's own code or a piece of the parse tree that is constructed. If you assign a function to another function the value is the address of that function. When you call (->) a function with the arrow the interpreter finds in the symbol table the id or the name of the function and executes it's code. Any code originally in a function will be lost if not preserved. For instance if func1 had a print statement, unless preserved by another definition, the code is overwritten during the assignment `func1 = func2;`
+```
+func func1(). // Define func1 as a function
+func func2()
+  print "Function 2\n";
+.
+func main()
+  func1 = func2;
+  ->func1(); // Actually calls func2's code
+.
+.
+```
+Parameters don't need to be defined at first
+
+```
+func func1(). // Define this as a function, parameters are not needed
+func func2(a, b)
+  print "Function adds ", a, " and ", b, " to get: ", a + b, "\n";
+.
+func main()
+  func1 = func2;
+  ->func1(2, 8);
+.
+.
+```
+
+### String manipulation
+The language comes with a few string statements that can be useful, such as `concat`, `splice`, and `strcmp`
+
+
