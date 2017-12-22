@@ -8,9 +8,10 @@ The Rowdy language was given to us by our professor and it has simple syntax. We
 ### Control statements
 Rowdy has a two common control statements that every language has
 ```
-if <bool condition> then
+if (_<bool condition>_) then
    ...
 else
    ...
 fi
 ```
+Parenthesis are optional for the bool condition
