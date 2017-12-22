@@ -104,6 +104,9 @@ func main()
 .
 ```
 
+Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
+
+
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `splice`, and `strcmp`
 
