@@ -120,6 +120,10 @@ str3 = concat str1, str2;
 print str3;
 
 // Slicing Strings
-str3 = slice str3, 0, 5; // [0, 5)
-print concat str3, "\n";
+str4 = slice str3, 0, 5; // [0, 5)
+print concat str4, "\n";
+v1 = 0; v2 = 5;
+		
+str4 = slice str3, v1, v2; // [0, 5)
+print concat str4, "\n";
 ```
