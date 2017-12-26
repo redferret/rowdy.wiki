@@ -5,11 +5,16 @@ The Rowdy language was given to us by our professor and it has simple syntax. We
 ### Reserved words
 `if then else fi loop repeat break concat slice strcmp print read return func`
 
-### Print statement
+### Print and Read statements
 
 `print "Hello World\n";`
 
 The above statement will print to the console "Hello World" on it's own line.
+
+`read var1;`
+
+The above statement will read from the keyboard and return the input when the user hits enter
+`read var1, var2;`
 
 ### main function
 Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time. Importing is not supported, nor are file streams.
