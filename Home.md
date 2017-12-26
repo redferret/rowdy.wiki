@@ -3,7 +3,7 @@
 The Rowdy language was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
 
 ### Reserved words
-`if then else fi loop repeat break concat splice print read return func`
+`if then else fi loop repeat break concat slice strcmp print read return func`
 
 ### Print statement
 
