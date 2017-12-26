@@ -75,7 +75,6 @@ func noReturn ()
   // do something then don't return anything
 .
 func main()
-  print (->myfunc(1, 3)), "\n";
   nullValue = ->noReturn();
   print nullValue, "\n"; // Rowdy will crash if you try to directly print a null from a function call
 .
