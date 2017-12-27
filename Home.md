@@ -27,7 +27,7 @@ func main()
 Each function in rowdy is terminated with a period and every Rowdy file is also terminated by a period.
 
 ### Control statements
-Rowdy has a two common control statements that every language has. ifs and loops.
+Rowdy has two common control statements that every language has. ifs and loops except for switches
 ```
 if (<bool condition>) then
    ...
