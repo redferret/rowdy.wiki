@@ -132,3 +132,10 @@ v1 = 0; v2 = 5;
 str4 = slice str3, v1, v2; // [0, 5)
 print ( concat str4, "\n" );
 ```
+### Arithmetic
+Right now, all numbers are floats and treated as such. When initialized to say 5 it will remain a whole integer until used in an expression.
+
+print 1 + 4 ^ (5 - 2), "\n"; // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
+print (1 + 4) ^ (5 - 2), "\n"; // Evaluates to 5 ^ 3 => 125.0
+print 5 % 10 + 1; // Evaluates to 6.0
+
