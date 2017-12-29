@@ -6,9 +6,11 @@ The Rowdy language was given to us by our professor and it has simple syntax. We
 `if then else fi loop repeat break concat slice strcmp print read return func true false`
 
 ### Data types
+There are only three data types
+
 * booleans `true` and `false`
-* Float `12.0`
-* String `"Hello World"`
+* All numbers are floats `12.0`
+* Strings `"Hello World"`
 
 ### Print and Read statements
 
