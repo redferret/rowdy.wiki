@@ -35,6 +35,7 @@ func f1()
   repeat
   print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
 .
+```
 ### `main` function
 Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time. Importing is not supported, nor are file streams.
 
