@@ -3,7 +3,12 @@
 The Rowdy language was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
 
 ### Reserved words
-`if then else fi loop repeat break concat slice strcmp print read return func`
+`if then else fi loop repeat break concat slice strcmp print read return func true false`
+
+### Data types
+* booleans `true` and `false`
+* Float `12.0`
+* String `"Hello World"`
 
 ### Print and Read statements
 
@@ -134,6 +139,7 @@ print ( concat str4, "\n" );
 ```
 ### Arithmetic
 Right now, all numbers are floats and treated as such. When initialized to say 5 it will remain a whole integer until used in an expression.
+
 ```
 print 1 + 4 ^ (5 - 2), "\n"; // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
 print (1 + 4) ^ (5 - 2), "\n"; // Evaluates to 5 ^ 3 => 125.0
