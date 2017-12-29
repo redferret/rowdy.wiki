@@ -23,7 +23,19 @@ The above statement will print to the console "Hello World" on it's own line.
 The above statement will read from the keyboard and return the input when the user hits enter
 `read var1, var2;`
 
-### main function
+### Variables
+All variables are dynamically typed and don't need to be initialized. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
+
+Any variable that is initialized with a value that variable is placed in the symbol table of the function it's currently in.
+```
+func f1()
+  loop p:
+   v1 = 100; // Still belongs to the rest of the scope in f1 and not just the loop
+   break
+  repeat
+  print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
+.
+### `main` function
 Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time. Importing is not supported, nor are file streams.
 
 ```
