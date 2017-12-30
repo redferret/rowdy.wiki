@@ -26,7 +26,6 @@ The above statement will read from the keyboard and return the input when the us
 ### Variables
 All variables are dynamically typed and don't need to be initialized. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
 
-Any variable that is initialized with a value that variable is placed in the symbol table of the function it's currently in.
 ```
 func f1()
   loop p:
@@ -36,6 +35,20 @@ func f1()
   print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
 .
 ```
+Demo below shows the variables and their scope
+```
+func f1(v1)
+  v1 = 100;
+  print v1, "\n"; // 100
+.
+func f2()
+  v1 = 12;
+  print v1, "\n"; // 12
+  ->f1(v1);
+  print v1, "\n"; // Still 12
+.
+```
+
 ### `main` function
 Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time. Importing is not supported, nor are file streams.
 
