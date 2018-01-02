@@ -8,7 +8,7 @@ The Rowdy language was given to us by our professor and it has simple syntax. We
 ### Data types
 There are only three data types
 
-* booleans `true` and `false`
+* booleans `true` and `false`(technically they are defined as constants with the values true = 1 and false = 0)
 * All numbers are floats `12.0`
 * Strings `"Hello World"`
 
