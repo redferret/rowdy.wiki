@@ -57,6 +57,12 @@ func main()
    // do something
 .
 ```
+Parameters come from the command prompt or shell when the interpreter is executed with a Rowdy program file and the program parameters
+```
+func main(p1, p2, p3)
+   // do something
+.
+```
 Each function in rowdy is terminated with a period and every Rowdy file is also terminated by a period.
 
 ### Control statements
