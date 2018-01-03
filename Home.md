@@ -3,7 +3,7 @@
 The Rowdy language was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
 
 ### Reserved words
-`if then else fi loop repeat break concat slice strcmp print read return func true false`
+`if then else fi loop repeat break concat slice strcmp print read return func true false round`
 
 ### Data types
 There are only three data types
@@ -179,3 +179,11 @@ print 1 + 4 ^ (5 - 2), "\n"; // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
 print (1 + 4) ^ (5 - 2), "\n"; // Evaluates to 5 ^ 3 => 125.0
 print 5 % 10 + 1; // Evaluates to 6.0
 ```
+Rowdy has a built in function called round which rounds up or down and truncates the rest based on the precision given to the function.
+```
+v1 = 2.34432;
+round v1, 2; // v1 becomes 2.34
+
+v1 = 67.457123123718263
+round v1, 1; // v1 becomes 67.5
+round v1, 9; // v1 becomes 67.457123124
