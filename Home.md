@@ -151,7 +151,7 @@ Functions can recurse but functions like pow or exp, need to be looped as the re
 
 
 ### String manipulation
-The language comes with a few string statements that can be useful, such as `concat`, `splice`, and `strcmp`
+The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
 ```
 print concat "These are ", "Concatenated", "\n";
 print "These are ", "Concatenated", "\n"; // Equivalent to the above line
