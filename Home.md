@@ -65,6 +65,14 @@ func main(p1, p2, p3)
 ```
 Each function in rowdy is terminated with a period and every Rowdy file is also terminated by a period.
 
+### Program Execution
+In a shell script or a shell use this command
+```
+java -jar rowdy.jar <program file name> <program parameters>
+...
+java -jar rowdy.jar change 5.16 10
+```
+
 ### Control statements
 Rowdy has two common control statements that every language has. ifs and loops except for switches
 ```
