@@ -1,6 +1,7 @@
 # Welcome to the Rowdy wiki!
 
 The Rowdy language was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
+It was never required by our professor to use functions and make them statically scoped. I picked static scope because I like static scopes over dynamic scopes.
 
 ### Reserved words
 `if then else fi loop repeat break concat slice strcmp print read return func true false round`
