@@ -171,7 +171,7 @@ print str3;
 
 // Slicing Strings
 str4 = slice str3, 0, 5; // [0, 5)
-print concat ( str4, "\n" ); // Prints "Hello"
+print ( concat str4, "\n" ); // Prints "Hello"
 
 // Selection with variables
 v1 = 0; v2 = 5;
