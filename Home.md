@@ -129,8 +129,8 @@ func main()
 .
 ```
 
-One last interesting thing Rowdy can do with functions is you can assign functions to other functions which act as pointers. This was not an intentional feature but a result of how the interpreter works. When you define a function
-that function is placed in the symbol table. The value is the node of the parse tree that contains the function's code and parameters. If you assign a function to another function the value is the function. When you call (->) a function with the arrow the interpreter finds in the symbol table the id or the name of the function and executes it's code using the value in the table. Any code originally in a function will be lost if not preserved. For instance if func1 had a print statement, unless preserved by another definition, the code is overwritten during the assignment `func1 = func2;`
+Functions can be assigned to variables an act as functions, this lets you setup callbacks
+
 ```
 func func2()
   print "Function 2\n";
