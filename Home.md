@@ -132,7 +132,6 @@ func main()
 One last interesting thing Rowdy can do with functions is you can assign functions to other functions which act as pointers. This was not an intentional feature but a result of how the interpreter works. When you define a function
 that function is placed in the symbol table. The value is the node of the parse tree that contains the function's code and parameters. If you assign a function to another function the value is the function. When you call (->) a function with the arrow the interpreter finds in the symbol table the id or the name of the function and executes it's code using the value in the table. Any code originally in a function will be lost if not preserved. For instance if func1 had a print statement, unless preserved by another definition, the code is overwritten during the assignment `func1 = func2;`
 ```
-func func1(). // Define func1 as a function
 func func2()
   print "Function 2\n";
 .
@@ -142,20 +141,19 @@ func main()
 .
 .
 ```
-Parameters don't need to be defined at first
 
+Creating callbacks is also possible
 ```
-func func1(). // Define this as a function, parameters are not needed
-func func2(a, b)
-  print "Function adds ", a, " and ", b, " to get: ", a + b, "\n";
+func callbackFunc(msg)
+  print "Callback: ", msg, "\n";
+.
+func service(callback)
+  ->callback("Hello World!");
 .
 func main()
-  func1 = func2;
-  ->func1(2, 8);
-.
+  ->service(callbackFunc); 
 .
 ```
-
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
 
