@@ -7,10 +7,10 @@ It was never required by our professor to use functions and make them statically
 `if then else fi loop repeat break concat slice strcmp print read return func true false round`
 
 ### Data types
-There are only three data types
+There are only three data types and currently the weakest part of Rowdy :(
 
-* booleans `true` and `false`(technically they are defined as constants with the values true = 1 and false = 0)
-* All numbers are floats `12.0`
+* booleans `true` and `false`
+* All numbers are treated as doubles `12.0`
 * Strings `"Hello World"`
 
 ### Print and Read statements
