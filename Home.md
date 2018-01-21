@@ -29,40 +29,40 @@ All variables are dynamically typed and don't need to be initialized. All variab
 
 ```
 func f1()
-  loop p:
+  loop p: {
    v1 = 100; // Still belongs to the rest of the scope in f1 and not just the loop
    break
-  repeat
+  }
   print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
 .
 ```
 Demo below shows the variables and their scope
 ```
-func f1(v1)
+func f1(v1){
   v1 = 100;
   print v1, "\n"; // 100
-.
-func f2()
+}
+func f2() {
   v1 = 12;
   print v1, "\n"; // 12
   ->f1(v1);
   print v1, "\n"; // Still 12
-.
+}
 ```
 
 ### `main` function
-Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time. Importing is not supported, nor are file streams.
+Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time.
 
 ```
-func main()
+func main(){
    // do something
-.
+}
 ```
 Parameters come from the command prompt or shell when the interpreter is executed with a Rowdy program file and the program parameters
 ```
-func main(p1, p2, p3)
+func main(p1, p2, p3){
    // do something
-.
+}
 ```
 Each function in rowdy is terminated with a period and every Rowdy file is also terminated by a period.
 
@@ -77,39 +77,39 @@ java -jar rowdy.jar change 5.16 10
 ### Control statements
 Rowdy has two common control statements that every language has. ifs and loops except for switches
 ```
-if (<bool condition>) then
+if (<bool condition>) {
    ...
-else
+} else {
    ...
-fi
+}
 ```
 Parenthesis are optional for the bool condition. I won't go into specifics since this should be self-explanatory
 
 Loops are a bit more complex than the if-statement
 The loop below has a corresponding label or id which can be used to control the sequence with a break statement.
 ```
-loop label:
+loop label: {
   print "Loop Forever?\n";
   break label; // Leave the loop 'label'
-repeat
+}
 ```
 ```
-loop outer:
+loop outer: {
 print "Outer\n";
-   loop inner:
+   loop inner: {
      print "Inner\n";
      break outer; // Leave all the loops
-   repeat
-repeat
+   }
+}
 ```
 
 ### Functions
-Rowdy supports functions. Each function is statically scoped and contains it's own symbol table. Parameters passed to it are pass-by-value only. However, you can assign a function to another function (we'll look at that later).
+Rowdy supports functions. Each function is statically scoped and contains it's own symbol table. Parameters passed to it are pass-by-value only. 
 
 ```
-func myFunc (a, b)
+func myFunc (a, b){
    return a + b;
-.
+}
 ```
 To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
 ```
@@ -119,40 +119,44 @@ print ->myfunc(1, 3), "\n"; // Prints 4.0
 If a function doesn't have a return statement that function will always return a null value, since all functions must
 return a value this is just the result if nothing is returned.
 ```
-func noReturn ()
+func noReturn (){
   // do something then don't return anything
-.
-func main()
+}
+func main(){
   nullValue = ->noReturn();
   print nullValue, "\n"; // Rowdy will crash if you try to directly print a null from a function call
-.
-.
+}
+
 ```
 
 Functions can be assigned to variables an act as functions, this lets you setup callbacks
 
 ```
-func func2()
+func func2(){
   print "Function 2\n";
-.
-func main()
+}
+func main(){
   func1 = func2;
   ->func1(); // Actually calls func2's code
-.
-.
+}
 ```
 
-Creating callbacks is also possible
+Creating callbacks is also possible with anonymous functions
 ```
-func callbackFunc(msg)
-  print "Callback: ", msg, "\n";
-.
-func service(callback)
+func service(callback){
   ->callback("Hello World!");
-.
-func main()
-  ->service(callbackFunc); 
-.
+}
+func main(){
+  ->service(func (msg) {
+    print "Callback: ", msg, "\n";
+  }); 
+
+  // Can also assign anonymous functions to variables
+  anonymous = func (msg) {
+    print "Hello ", msg, "!\n";
+  };
+  ->anonymous("Anonymous");
+}
 ```
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
