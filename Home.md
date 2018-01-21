@@ -28,13 +28,13 @@ The above statement will read from the keyboard and return the input when the us
 All variables are dynamically typed and don't need to be initialized. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
 
 ```
-func f1()
+func f1(){
   loop p: {
    v1 = 100; // Still belongs to the rest of the scope in f1 and not just the loop
    break
   }
   print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
-.
+}
 ```
 Demo below shows the variables and their scope
 ```
@@ -64,8 +64,6 @@ func main(p1, p2, p3){
    // do something
 }
 ```
-Each function in rowdy is terminated with a period and every Rowdy file is also terminated by a period.
-
 ### Program Execution
 In a shell script or a shell use this command
 ```
