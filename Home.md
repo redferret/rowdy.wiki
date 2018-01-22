@@ -123,7 +123,7 @@ java -jar rowdy.jar change 5.16 10
 ### Control statements
 Rowdy has two common control statements that every language has. ifs and loops except for switches
 ```
-if (<bool condition>) {
+if (bool condition) {
    ...
 } else {
    ...
@@ -150,7 +150,7 @@ print "Outer\n";
 ```
 
 ### Functions
-Rowdy supports functions. Each function is statically scoped and contains it's own symbol table. Parameters passed to it are pass-by-value only. 
+Each function is statically scoped. Parameters passed to it are pass-by-value. 
 
 ```
 func myFunc (a, b){
@@ -164,18 +164,8 @@ print ->myfunc(1, 3), "\n"; // Prints 4.0
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
 return a value this is just the result if nothing is returned.
-```
-func noReturn (){
-  // do something then don't return anything
-}
-func main(){
-  nullValue = ->noReturn();
-  print nullValue, "\n"; // Rowdy will crash if you try to directly print a null from a function call
-}
 
-```
-
-Functions can be assigned to variables an act as functions, this lets you setup callbacks
+Functions can be assigned to variables and act as functions, this lets you setup callbacks
 
 ```
 func func2(){
