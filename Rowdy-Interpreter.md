@@ -38,14 +38,6 @@ Below is an example for the start of a program.
 new NonTerminal("prog", PROGRAM, 
     new int[][]{{FUNC, PRULE_START}, {ID, PRULE_START}}),
 ```
-
-The statement block expands into the production rule below. (In my mind `{` this is a right curly because it is opened to the right.. I actually will change this in the future because it's confusing)
-
-```Java
-new ProductionRule(PRULE_STMT_BLOCK, 
-    new int[]{RCURLY, STMT_LIST, LCURLY}),
-```
-
 Based on this non-terminal `PROGRAM` a program can start with a function definition or a global variable assignment.
 If the current token is a `FUNC` or even an `ID` the parser is directed to the production rule `PRULE_START`.
 This tree expansion continues until the `END` production rule is reached. Below is the rule for ending the parse tree. It contains no symbols and therefore the construction can halt on whatever branch the interpreter is building.
