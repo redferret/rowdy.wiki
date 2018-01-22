@@ -36,7 +36,7 @@ new NonTerminal("prog", PROGRAM,
 
 The statement block expands into the production rule below. (In my mind `{` this is a right curly because it is opened to the right.. I actually will change this in the future because it's confusing)
 
-```
+```Java
 new ProductionRule(PRULE_STMT_BLOCK, 
     new int[]{RCURLY, STMT_LIST, LCURLY}),
 ```
