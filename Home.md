@@ -44,8 +44,9 @@ Here soon I'll be implementing imports and file IO and maybe even hookup Java re
 ## Rowdy Wiki
 
 ### Reserved words
-`if then else fi loop repeat break concat slice strcmp print read return func true false round isset const`
-
+`if then else fi loop repeat break concat slice strcmp print read return func true false round isset const array`
+no longer used but still part of the language
+`then fi repeat`
 ### Data types
 There are only three data types and currently the weakest part of Rowdy :(
 
