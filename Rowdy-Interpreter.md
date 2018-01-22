@@ -32,6 +32,7 @@ Below is an example for the start of a program.
 ```Java
 new NonTerminal("prog", PROGRAM, 
     new int[][]{{FUNC, PRULE_START}, {ID, PRULE_START}}),
+```
 
 The statement block expands into the production rule below. (In my mind `{` this is a right curly because it is opened to the right.. I actually will change this in the future because it's confusing)
 
