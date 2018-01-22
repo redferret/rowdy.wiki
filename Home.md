@@ -200,6 +200,17 @@ func main(){
 ```
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
+### Arrays
+Arrays are still being developed but you can still create them
+
+```
+// Build the array [0, 1, 2, 3]
+myArray = array(0, 1, 2, 3)
+
+// When building arrays each parameter is an expression, even anonymous function can be stored in arrays
+myArray = array("Some value", 10, (concat "This", " and ", "That"))
+functions = array(func () {print "f1"}, func () {print "f2"}); 
+```
 
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
