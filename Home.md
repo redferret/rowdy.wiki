@@ -1,6 +1,6 @@
 # Welcome to the Rowdy wiki!
 
-The Rowdy language was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
+This project was given to us by our professor and it has simple syntax. We didn't need to learn how to build the grammar but at least understand how it works so we could implement the interpreter.
 It was never required by our professor to use functions but I wanted to challenge myself to go that extra mile.
 
 The code originally would have looked more like this:
