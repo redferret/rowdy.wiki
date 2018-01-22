@@ -24,7 +24,12 @@ Here an if-statement has an if followed by an expression (which could contain pa
 new ProductionRule(PRULE_IF, 
     new int[]{IF, EXPRESSION, STMT_BLOCK, ELSE_PART}),
 ```
+The statement block expands into the production rule below. (In my mind `{` this is a right curly because it is opened to the right.. I actually will change this in the future because it's confusing)
 
+```Java
+new ProductionRule(PRULE_STMT_BLOCK, 
+    new int[]{RCURLY, STMT_LIST, LCURLY}),
+```
 ### Non-Terminal production Hints
 Each non-terminal has a list of production hints based on the current Terminal (Token) returned by the parser (Tokenizer).
 Below is an example for the start of a program.
