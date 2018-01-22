@@ -1,5 +1,5 @@
 ## Overview
-This will cover how the interpreter works. I built the interpreter over a year ago for a class project in Principals of Programming Languages. I went above the specs of what was needed (I asked my professor and he said go for it).
+This will cover how the interpreter works. We had to develop and implement this without much direction from the professor except for how to write code that would use recursive-decent parsing. I built the interpreter over a year ago for a class project in Principals of Programming Languages so it's a little messy but I managed to clean some of it up. I went above the specs of what was needed (I asked my professor and he said go for it).
 I added functions and made them statically scoped with their parameters being pass-by-value.
 
 I've recently decided to continue developing this to stay brushed up on my programming and project management skills. 
