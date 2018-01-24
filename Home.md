@@ -152,7 +152,14 @@ print "Outer\n";
    }
 }
 ```
-
+The labels are actually IDs initialized to 0 with the simple loop form `loop x: {}`
+You can change the value of the ID while iterating
+```
+loop x: {
+  if (x >= 10) {break}
+  x = x + 1;
+}
+```
 ### Functions
 Each function is statically scoped. Parameters passed to it are pass-by-value. 
 
