@@ -201,15 +201,29 @@ func main(){
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
 ### Arrays
-Arrays are still being developed but you can still create them
-
+There are two types of Arrays currently in Rowdy, a normal array and a key-value array.
 ```
 // Build the array [0, 1, 2, 3]
 myArray = array(0, 1, 2, 3)
 
 // When building arrays each parameter is an expression, even anonymous function can be stored in arrays
 myArray = array("Some value", 10, (concat "This", " and ", "That"))
-functions = array(func () {print "f1"}, func () {print "f2"}); 
+functions = array(
+       func () {
+          print "f1"
+       }, 
+       func () {
+          print "f2"
+       }); 
+```
+To build a key-value array:
+```
+myArray = array("key":"value", "function1": func () {print "func1"} );
+```
+To access these arrays use the keyword `get`
+```
+value = get(fromArray, 0); // location 0
+anotherValue = get(fromKeyValueArray, "Key");
 ```
 
 ### String manipulation
