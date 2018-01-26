@@ -69,7 +69,7 @@ The above statement will read from the keyboard and return the input when the us
 `read var1, var2;`
 
 ### Variables
-All variables are dynamically typed and don't need to be initialized. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
+All variables are dynamically typed. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
 
 ```
 func f1(){
