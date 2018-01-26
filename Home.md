@@ -261,12 +261,12 @@ print 1 + 4 ^ (5 - 2), "\n"; // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
 print (1 + 4) ^ (5 - 2), "\n"; // Evaluates to 5 ^ 3 => 125.0
 print 5 % 10 + 1; // Evaluates to 6.0
 ```
-Rowdy has a built in function `round` which rounds up or down and truncates the rest based on the precision given to the method (it doesn't return a value)
+Rowdy has a built in function `round` which rounds up or down and truncates the rest based on the precision given to the method
 ```
 v1 = 2.34432;
-round v1, 2; // v1 becomes 2.34
+v2 = round v1, 2; // v2 becomes 2.34
 
 v1 = 67.457123123718263
-round v1, 1; // v1 becomes 67.5
-round v1, 9; // v1 becomes 67.457123124
+v2 = round v1, 1; // v2 becomes 67.5
+v2 = round v1, 9; // v2 becomes 67.457123124
 ```
