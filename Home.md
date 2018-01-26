@@ -135,7 +135,6 @@ if (bool condition) {
 ```
 Parenthesis are optional for the bool condition. I won't go into specifics since this should be self-explanatory
 
-Loops are a bit more complex than the if-statement
 The loop below has a corresponding label or id which can be used to control the sequence with a break statement.
 ```
 loop label: {
