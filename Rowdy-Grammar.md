@@ -31,7 +31,7 @@ new ProductionRule(PRULE_STMT_BLOCK,
     new int[]{RCURLY, STMT_LIST, LCURLY}),
 ```
 ### Non-Terminal production Hints
-Each non-terminal has a list of production hints based on the current Terminal (Token) returned by the parser (Tokenizer).
+Each non-terminal has a list of production hints based on the current Terminal (Token) returned by the parser (RowdyLexer).
 Below is an example for the start of a program.
 
 ```Java
