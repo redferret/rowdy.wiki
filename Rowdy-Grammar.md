@@ -44,4 +44,7 @@ This tree expansion continues until the `END` production rule is reached. Below 
 ```Java
 new ProductionRule(END, new int[]{})
 ```
-That's about it for how the parse tree is built. Executing the parse tree is more advanced and complicated and all the logic is held inside the RowdyParseTree file.
+
+### RowdyRunner
+The runner is the meat or bulk of the interpreter. It's all recursive which will probably be changed in the future to iterative code.
+The tree provides the runner a structure to follow program execution.
