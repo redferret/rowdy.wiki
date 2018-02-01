@@ -123,6 +123,32 @@ java -jar rowdy.jar <program file name> <program parameters>
 ...
 java -jar rowdy.jar change 5.16 10
 ```
+You can also run rowdy without source files by just executing the jar
+This will place the interpreter in a continuous execution shell allowing you to enter one or more lines of code and execute them in real time. To terminate the current session type `exit`.
+
+```
+java -jar rowdy.jar
+
+var1 = 100 \\
+var2 = 400 \\
+print var1, " ", var2
+100 400
+
+
+print "Hello!"
+Hello!
+exit
+```
+
+To tell rowdy not to execute the line right away place two backslashes after the line. When a line is entered without the two backslashes all the code is executed as a single line of code
+```
+f = func() { \\
+ return "Multi line code" \\
+} // <---- This terminates the entry of code and rowdy will build it, then execute it.
+print ->f(), "\n"
+Multi line code
+
+```
 
 ### Control statements
 Rowdy has two common control statements that every language has. ifs and loops except for switches
