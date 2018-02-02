@@ -1,4 +1,3 @@
-# Welcome to the Rowdy wiki!
 
 ## Rowdy Wiki
 
