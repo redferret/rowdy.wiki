@@ -12,7 +12,7 @@ PRINT A, B
 ```
 The dot was used to tell the interpreter that the program is done. The variables are dynamically typed with just a single global scope. But I wanted to go further and add functions that are statically scoped.
 
-The code below was the original syntax I used. Every file had to end with a period and so I figured it made sense to also have function end with a period. (btw the use of semicolons are optional except when declaring globals)
+The code below was the original syntax I used. Every file had to end with a period and so I figured it made sense to also have functions end with a period.
 ```
  func main()
    A := 1 + 6;
