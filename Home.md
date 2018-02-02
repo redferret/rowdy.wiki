@@ -101,6 +101,10 @@ func f1(v1){
   }
 }
 ```
+Variables can be declared as constant and will be immutable during the lifetime of Rowdy's execution
+```
+const a = 100 // a is forever immutable until Rowdy finishes
+```
 
 ### `main` function
 Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time.
