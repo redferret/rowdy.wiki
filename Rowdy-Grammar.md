@@ -50,4 +50,4 @@ The runner is the meat or bulk of the interpreter. It's all recursive which will
 The tree provides the runner a structure to follow program execution.
 
 ### GRowdy
-This project is a very recent addition alongside Rowdy. GRowdy builds grammars and also constructs parse trees based on your grammar. The repo for (GRowdy)[https://github.com/redferret/growdy] for more information
+This project is a very recent addition alongside Rowdy. GRowdy builds grammars and also constructs parse trees based on your grammar. The repo for [GRowdy](https://github.com/redferret/growdy) for more information
