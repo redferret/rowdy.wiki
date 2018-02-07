@@ -48,3 +48,6 @@ new ProductionRule(END, new int[]{})
 ### RowdyRunner
 The runner is the meat or bulk of the interpreter. It's all recursive which will probably be changed in the future to iterative code.
 The tree provides the runner a structure to follow program execution.
+
+### GRowdy
+This project is a very recent addition alongside Rowdy. GRowdy builds grammars and also constructs parse trees based on your grammar. The repo for "GRowdy is here":https://github.com/redferret/growdy for more information
