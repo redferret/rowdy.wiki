@@ -106,7 +106,7 @@ To tell rowdy not to execute the line right away place two backslashes after the
 ```
 f = func() { \\
  return "Multi line code" \\
-} // <---- This terminates the entry of code and rowdy will build it, then execute it.
+} // <---- Not entering two \\ terminates the entry of code and rowdy will build it, then execute it.
 print ->f(), "\n"
 Multi line code
 
