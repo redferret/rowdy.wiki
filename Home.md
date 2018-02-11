@@ -50,6 +50,23 @@ func f2() {
   ->f1(v1);
   print v1, "\n"; // Still 12
 }
+
+func f3() {
+  v5 = 10
+  print v5, "\n"
+  ff = func() {
+    v5 = 23
+    print v5, "\n" // 23
+  }
+  ->ff // 23, v5 still belongs to f3
+  ff = func(v5) {
+    v5 = 100
+    print v5 // 100
+  }
+  ->ff // You don't have to enter parameters
+  // ff will have it's own v5 though
+  print v5 // still 23
+}
 ```
 In order to make sure a variable is set or not you can use the built in function `isset`. isset is a function which returns a boolean. Unlike print or read which are statements and don't return anything.
 ```
