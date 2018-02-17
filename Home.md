@@ -236,6 +236,8 @@ To access these arrays use the keyword `get`
 value = get(fromArray, 0); // location 0
 anotherValue = get(fromKeyValueArray, "Key");
 ```
+### Imports
+You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"` All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
 
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
