@@ -238,8 +238,8 @@ value = get(fromArray, 0); // location 0
 anotherValue = get(fromKeyValueArray, "Key");
 ```
 ### Imports
-You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"` All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
-
+You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
+For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
 ```
