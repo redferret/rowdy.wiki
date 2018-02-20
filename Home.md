@@ -9,12 +9,13 @@ no longer used but still part of the language
 
 ```then fi repeat```
 ### Data types
-There are only three data types and currently the weakest part of Rowdy :(
-
-* booleans `true` and `false`
-* All numbers are treated as doubles `12.0`
-* Strings `"Hello World"`
-
+There are many data types Rowdy is going to support, all arithmetic at the moment are made into doubles. 
+The keywords for the data types are `int double boolean long short byte bigint`
+Rowdy also gives the ability to cast data types as well using the `as` keyword followed by the datatype. Any expression can be cast.
+```
+print a as int
+print (4 + 6) as int
+```
 ### Print and Read statements
 
 `print "Hello World\n";`
