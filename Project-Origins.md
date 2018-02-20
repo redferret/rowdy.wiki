@@ -29,7 +29,7 @@ I changed the syntax so now the above code would look more like the code below:
  func main() {
    A = 1 + 6;
    B = A - 5
-   ->print(A, B) 
+   $print(A, B) 
  }
  // Comments!
  func print(a, b) {
