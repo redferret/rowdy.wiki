@@ -10,7 +10,7 @@ no longer used but still part of the language
 ```then fi repeat```
 ### Data types
 There are many data types Rowdy is going to support, all arithmetic at the moment are made into doubles. 
-The keywords for the data types are `int double boolean long short byte bigint`
+The keywords for the data types are `int double boolean long short byte bigint string`
 Rowdy also gives the ability to cast data types as well using the `as` keyword followed by the datatype. Any expression can be cast.
 ```
 print a as int
