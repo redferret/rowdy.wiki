@@ -8,6 +8,11 @@ if else loop break concat slice strcmp print read return func true false round i
 no longer used but still part of the language
 
 ```then fi repeat```
+
+### Imports
+You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
+For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
+
 ### Data types
 There are many data types Rowdy is going to support, all arithmetic at the moment are made into doubles. 
 The keywords for the data types are `int double boolean long short byte bigint string`
@@ -48,7 +53,7 @@ func f1(v1){
 func f2() {
   v1 = 12;
   print v1, "\n"; // 12
-  ->f1(v1);
+  $f1(v1);
   print v1, "\n"; // Still 12
 }
 
@@ -59,13 +64,13 @@ func f3() {
     v5 = 23
     print v5, "\n" // 23
   }
-  ->ff // 23, v5 still belongs to f3
-  ff = func(v5) {
-    v5 = 100
+  $ff // 23, v5 still belongs to f3
+  ff = func() {
+    this.v5 = 100
     print v5 // 100
   }
-  ->ff // You don't have to enter parameters
-  // ff will have it's own v5 though
+  $ff
+  // ff will have it's own v5 now
   print v5 // still 23
 }
 ```
@@ -125,7 +130,7 @@ To tell rowdy not to execute the line right away place two backslashes after the
 f = func() { \\
  return "Multi line code" \\
 } // <---- Not entering two \\ terminates the entry of code and rowdy will build it, then execute it.
-print ->f(), "\n"
+print $f(), "\n"
 Multi line code
 
 ```
@@ -175,7 +180,7 @@ func myFunc (a, b){
 ```
 To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
 ```
-print ->myfunc(1, 3), "\n"; // Prints 4.0
+print $myfunc(1, 3), "\n"; // Prints 4.0
 ```
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
@@ -189,17 +194,17 @@ func func2(){
 }
 func main(){
   func1 = func2;
-  ->func1(); // Actually calls func2's code
+  $func1(); // Actually calls func2's code
 }
 ```
 
 Creating callbacks is also possible with anonymous functions
 ```
 func service(callback){
-  ->callback("Hello World!");
+  $callback("Hello World!");
 }
 func main(){
-  ->service(func (msg) {
+  $service(func (msg) {
     print "Callback: ", msg, "\n";
   }); 
 
@@ -207,16 +212,16 @@ func main(){
   anonymous = func (msg) {
     print "Hello ", msg, "!\n";
   };
-  ->anonymous("Anonymous");
+  $anonymous("Anonymous");
 }
 ```
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
 ### Arrays
-There are two types of Arrays currently in Rowdy, a normal array and a key-value array.
+Rowdy can build two types of arrays, a normal array and a key-value HashMap.
 ```
 // Build the array [0, 1, 2, 3]
-myArray = array(0, 1, 2, 3)
+myArray = array(0, 1, 2, 3) // Returns it as an ArrayList implementation
 
 // When building arrays each parameter is an expression, even anonymous function can be stored in arrays
 myArray = array("Some value", 10, (concat "This", " and ", "That"))
@@ -232,14 +237,12 @@ To build a key-value array:
 ```
 myArray = array("key":"value", "function1": func () {print "func1"} );
 ```
-To access these arrays use the keyword `get`
+To access these arrays use the function $get from the core.rowdy import
 ```
-value = get(fromArray, 0); // location 0
-anotherValue = get(fromKeyValueArray, "Key");
+value = $get(fromArray, 0); // location 0
+anotherValue = $get(fromKeyValueArray, "Key");
 ```
-### Imports
-You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
-For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
+
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
 ```
