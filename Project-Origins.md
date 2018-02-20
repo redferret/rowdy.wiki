@@ -35,5 +35,3 @@ I changed the syntax so now the above code would look more like the code below:
  }
 
 ```
-
-Here soon I'll be implementing imports and file IO and maybe even hookup Java reflection so that users can just call Java code directly from Rowdy code and even load in run time other Java libraries.
