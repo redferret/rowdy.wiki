@@ -26,15 +26,14 @@ By this point I was done with the class project but I still continued to build o
 
 I changed the syntax so now the above code would look more like the code below:
 ```
+ import "core.rowdy"
+ // Equivalent code to the original Rowdy 
  func main() {
    A = 1 + 6;
    B = A - 5
-   $print(A, B) 
+   $println(A, B) 
  }
- // Comments!
- func print(a, b) {
-   print A, B, "\n";
- }
+
 ```
 
 Here soon I'll be implementing imports and file IO and maybe even hookup Java reflection so that users can just call Java code directly from Rowdy code and even load in run time other Java libraries.
