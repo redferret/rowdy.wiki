@@ -217,6 +217,20 @@ func main(){
 ```
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
 
+### Scope
+Rowdy offers Dynamic and Static scope. By default functions that aren't anonymous are statically scoped unless explicitly specified with the keyword `dynamic`
+```
+dynamic func f1() {}
+```
+Anonymous functions are treated as dynamic unless the keyword `this` is used to tell rowdy that the scope is `this` function
+```
+a = 12
+f = func () {
+ this.a = 10
+ print a // 10
+} 
+```
+
 ### Arrays
 Rowdy can build two types of arrays, a normal array and a key-value HashMap.
 ```
