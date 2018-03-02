@@ -312,23 +312,32 @@ $forEach(list, func(element) {
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
 ```
-print concat "These are ", "Concatenated", "\n";
-print "These are ", "Concatenated", "\n"; // Equivalent to the above line
+print concat "These are ", "Concatenated", "\n"
+print "These are ", "Concatenated", "\n" // Equivalent to the above line
 
-str1 = "Hello ";
-str2 = "World!\n";
+str1 = "Hello "
+str2 = "World!\n"
 		
-str3 = concat str1, str2;
-print str3;
+str3 = concat str1, str2
+print str3
 
-// Slicing Strings
-str4 = slice str3, 0, 5; // [0, 5)
-print ( concat str4, "\n" ); // Prints "Hello"
+// Slicing Strings using slice from core.rowdy
+str4 = $slice(str3, 0, 5) // [0, 5)
+$println(str4)
 
 // Selection with variables
 v1 = 0; v2 = 5;
-str4 = slice str3, v1, v2; // [0, 5)
-print ( concat str4, "\n" );
+str4 = $slice(str3, v1, v2) // [0, 5)
+print ( concat str4, "\n" )
+
+// rowdy core imports
+$println( $strcmp("Hello", "World") == 0) // false
+// or
+$println( $equals("Hello", "World") // false
+$println( $notEqual("Hello", "World") // true
+
+$println($isEmpty("")) // true
+$println($isNotEmpty("Hello")) // true
 ```
 ### Arithmetic
 Right now, all numbers are floats and treated as such. When initialized to say 5 it will remain a whole integer until used in an expression.
