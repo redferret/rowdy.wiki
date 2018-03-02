@@ -301,7 +301,7 @@ $get(map, key)
 
 $size(list) // Returns the number of elements
 $size(map) // Returns the number of keys
-
+```
 You can use a faster implementation of a for loop using `forEach(list, callback)`
 ```
 $forEach(list, func(element) {
