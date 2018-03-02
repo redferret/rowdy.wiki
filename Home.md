@@ -64,12 +64,12 @@ func f3() {
     v5 = 23
     print v5, "\n" // 23
   }
-  $ff // 23, v5 still belongs to f3
+  $ff() // 23, v5 still belongs to f3
   ff = func() {
     this.v5 = 100
     print v5 // 100
   }
-  $ff
+  $ff()
   // ff will have it's own v5 now
   print v5 // still 23
 }
