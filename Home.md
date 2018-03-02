@@ -362,11 +362,14 @@ Another helpful import from `core.rowdy` is the `runtime` function.
 This function measures in milliseconds how long it took for a function to finish execution.
 
 ```
-$println(concat "Took ", $runtime(func () { // No parameters can be passed, yet.
- $forLoop(0, 100000, 1, func(x) {
+$println(concat "Took ", $runtime(program), " ms to finish")
+
+// Since you can't pass parameters to the function being measured, yet, you can dynamically scope it like the following
+iterations = 100000
+$println(concat "Took ", $runtime(func () { 
+ $forLoop(0, iterations, 1, func(x) {
   // Do something with x
  })
 }, " ms to finish")
 
-$println(concat "Took ", $runtime(program), " ms to finish")
 ```
