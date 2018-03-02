@@ -169,9 +169,27 @@ loop x: {
   if (x >= 10) {break}
   x = x + 1;
 }
+
+These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can import "core.rowdy" for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
+```
+// i is the value for the loop
+$forLoop(0, 100, 1, func(i) {
+ print i, " " // prints out 0, 1, 2, ... , 99
+})
+$forLoop(100, 0, -1, func(i) {
+ print i, " " // prints out 100, 99, 98, ... , 2, 1, 0
+})
+
+// the variable passed to the callback is optional
+$forLoop(0, 100, 1, func() {
+ print "." // prints 100 dots
+})
+```
+This implementation is much faster and should be used instead of the built in `loop` 
+
 ```
 ### Functions
-Each function is statically scoped. Parameters passed to it are pass-by-value. 
+Each function is statically scoped if declared in a source file unless marked as dynamic. All anonymous functions are dynamic. Parameters passed to it are pass-by-value. 
 
 ```
 func myFunc (a, b){
@@ -229,10 +247,21 @@ f = func () {
  this.a = 10
  print a // 10
 } 
+$f()
+print a // 12
+
+// Same as above but made formally
+f = func(a) {
+ a = 10
+ print a // 10
+}
+$f()
+print a // 12
+
 ```
 
 ### Arrays
-Rowdy can build two types of arrays, a normal array and a key-value HashMap.
+Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
 ```
 // Build the array [0, 1, 2, 3]
 myArray = array(0, 1, 2, 3) // Returns it as an ArrayList implementation
@@ -255,6 +284,30 @@ To access these arrays use the function $get from the core.rowdy import
 ```
 value = $get(fromArray, 0); // location 0
 anotherValue = $get(fromKeyValueArray, "Key");
+```
+There are other built in functions to handle arrays and maps.
+import "core.rowdy" contains a whole set of basic functions to work on maps and lists.
+```
+list = $List() // returns an empty linked list data structure
+map = $Map() // returns an empty map
+
+$add(list, 100) // appends to the list, linked lists do best with this.
+$set(list, 1, 23) // puts 23 at location 1, this is faster with ArrayLists and not linked lists
+$remove(list, 0) // remove the element at location 0
+
+$put(map, key, value)
+
+$get(list, 0)
+$get(map, key)
+
+$size(list) // Returns the number of elements
+$size(map) // Returns the number of keys
+
+You can use a faster implementation of a for loop using `forEach(list, callback)`
+```
+$forEach(list, func(element) {
+  // Do something with the element, can't remove them
+})
 ```
 
 ### String manipulation
