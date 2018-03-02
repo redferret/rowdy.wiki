@@ -357,7 +357,7 @@ v2 = round v1, 1; // v2 becomes 67.5
 v2 = round v1, 9; // v2 becomes 67.457123124
 ```
 
-#### Runtime import
+### Runtime import
 Another helpful import from `core.rowdy` is the `runtime` function.
 This function measures in milliseconds how long it took for a function to finish execution.
 
