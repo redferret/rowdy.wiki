@@ -169,7 +169,7 @@ loop x: {
   if (x >= 10) {break}
   x = x + 1;
 }
-
+```
 These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can import "core.rowdy" for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
 ```
 // i is the value for the loop
@@ -187,7 +187,6 @@ $forLoop(0, 100, 1, func() {
 ```
 This implementation is much faster and should be used instead of the built in `loop` 
 
-```
 ### Functions
 Each function is statically scoped if declared in a source file unless marked as dynamic. All anonymous functions are dynamic. Parameters passed to it are pass-by-value. 
 
