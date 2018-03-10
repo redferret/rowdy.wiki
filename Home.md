@@ -27,10 +27,10 @@ print (4 + 6) as int
 
 The above statement will print to the console "Hello World" on it's own line.
 
-`read var1;`
+`read var1`
 
 The above statement will read from the keyboard and return the input when the user hits enter
-`read var1, var2;`
+`read var1, var2`
 
 ### Variables
 All variables are dynamically typed. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
@@ -38,23 +38,23 @@ All variables are dynamically typed. All variables are statically scoped within 
 ```
 func f1(){
   loop p: {
-   v1 = 100; // Still belongs to the rest of the scope in f1 and not just the loop
+   v1 = 100 // Still belongs to the rest of the scope in f1 and not just the loop
    break
   }
-  print v1, "\n"; // v1 still exits even though we are no longer in the scope of the loop
+  print v1, "\n" // v1 still exits even though we are no longer in the scope of the loop
 }
 ```
 Demo below shows the variables and their scope
 ```
 func f1(v1){
-  v1 = 100;
-  print v1, "\n"; // 100
+  v1 = 100
+  print v1, "\n" // 100
 }
 func f2() {
-  v1 = 12;
-  print v1, "\n"; // 12
-  $f1(v1);
-  print v1, "\n"; // Still 12
+  v1 = 12
+  print v1, "\n" // 12
+  $f1(v1)
+  print v1, "\n" // Still 12
 }
 
 func f3() {
@@ -78,7 +78,7 @@ In order to make sure a variable is set or not you can use the built in function
 ```
 func f1(v1){
   if (isset v1) {
-    print v1, "\n";
+    print v1, "\n"
   }
 }
 ```
@@ -149,16 +149,16 @@ Parenthesis are optional for the bool condition. I won't go into specifics since
 The loop below has a corresponding label or id which can be used to control the sequence with a break statement.
 ```
 loop label: {
-  print "Loop Forever?\n";
+  print "Loop Forever?\n"
   break label; // Leave the loop 'label'
 }
 ```
 ```
 loop outer: {
-print "Outer\n";
+print "Outer\n"
    loop inner: {
-     print "Inner\n";
-     break outer; // Leave all the loops
+     print "Inner\n"
+     break outer // Leave all the loops
    }
 }
 ```
@@ -167,7 +167,7 @@ You can change the value of the ID while iterating
 ```
 loop x: {
   if (x >= 10) {break}
-  x = x + 1;
+  x = x + 1
 }
 ```
 These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "core.rowdy"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
@@ -192,12 +192,12 @@ Each function is statically scoped if declared in a source file unless marked as
 
 ```
 func myFunc (a, b){
-   return a + b;
+   return a + b
 }
 ```
 To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
 ```
-print $myfunc(1, 3), "\n"; // Prints 4.0
+print $myfunc(1, 3), "\n" // Prints 4.0
 ```
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
@@ -207,29 +207,29 @@ Functions can be assigned to variables and act as functions, this lets you setup
 
 ```
 func func2(){
-  print "Function 2\n";
+  print "Function 2\n"
 }
 func main(){
-  func1 = func2;
-  $func1(); // Actually calls func2's code
+  func1 = func2
+  $func1() // calls func2's code
 }
 ```
 
 Creating callbacks is also possible with anonymous functions
 ```
 func service(callback){
-  $callback("Hello World!");
+  $callback("Hello World!")
 }
 func main(){
   $service(func (msg) {
-    print "Callback: ", msg, "\n";
-  }); 
+    print "Callback: ", msg, "\n"
+  })
 
   // Can also assign anonymous functions to variables
   anonymous = func (msg) {
-    print "Hello ", msg, "!\n";
-  };
-  $anonymous("Anonymous");
+    print "Hello ", msg, "!\n"
+  }
+  $anonymous("Anonymous")
 }
 ```
 Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
@@ -343,18 +343,18 @@ $println($isNotEmpty("Hello")) // true
 Right now, all numbers are floats and treated as such. When initialized to say 5 it will remain a whole integer until used in an expression.
 
 ```
-print 1 + 4 ^ (5 - 2), "\n"; // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
-print (1 + 4) ^ (5 - 2), "\n"; // Evaluates to 5 ^ 3 => 125.0
-print 5 % 10 + 1; // Evaluates to 6.0
+print 1 + 4 ^ (5 - 2), "\n" // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
+print (1 + 4) ^ (5 - 2), "\n" // Evaluates to 5 ^ 3 => 125.0
+print 5 % 10 + 1 // Evaluates to 6.0
 ```
 Rowdy has a built in function `round` which rounds up or down and truncates the rest based on the precision given to the method
 ```
-v1 = 2.34432;
-v2 = round v1, 2; // v2 becomes 2.34
+v1 = 2.34432
+v2 = round v1, 2 // v2 becomes 2.34
 
 v1 = 67.457123123718263
-v2 = round v1, 1; // v2 becomes 67.5
-v2 = round v1, 9; // v2 becomes 67.457123124
+v2 = round v1, 1 // v2 becomes 67.5
+v2 = round v1, 9 // v2 becomes 67.457123124
 ```
 
 ### Runtime import
