@@ -1,7 +1,7 @@
 
 ## Rowdy Wiki
 
-[Imports](#Imports)
+[Variables](#Variables)
 
 ### Reserved words
 ```
