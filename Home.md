@@ -1,6 +1,8 @@
 
 ## Rowdy Wiki
 
+[Imports](#Imports)
+
 ### Reserved words
 ```
 if else loop break concat slice strcmp print read return func true false round isset const array get const null
