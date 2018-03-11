@@ -34,7 +34,7 @@ The above statement will print to the console "Hello World" on it's own line.
 The above statement will read from the keyboard and return the input when the user hits enter
 `read var1, var2`
 
-### #Variables
+### (#Variables)
 All variables are dynamically typed. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
 
 ```
