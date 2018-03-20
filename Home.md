@@ -340,7 +340,7 @@ $println($isEmpty("")) // true
 $println($isNotEmpty("Hello")) // true
 ```
 ### Arithmetic
-Right now, all numbers are floats and treated as such. When initialized to say 5 it will remain a whole integer until used in an expression.
+Rowdy lets the user work on doubles and integers without having to explicitly cast the types. However, longs and doubles being worked on together need to be cast accordingly to avoid precision losses. If a variable is an integer and you add a double to the value the result will be a double unless explicitly cast to an integer. If a variable is a long and it's added or subtracted from an integer the result will be a long to avoid precision losses.
 
 ```
 print 1 + 4 ^ (5 - 2), "\n" // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
@@ -355,6 +355,24 @@ v2 = round v1, 2 // v2 becomes 2.34
 v1 = 67.457123123718263
 v2 = round v1, 1 // v2 becomes 67.5
 v2 = round v1, 9 // v2 becomes 67.457123124
+```
+Rowdy also allows numbers in strings to be worked on. Actually if Rowdy sees a string assigned to a variable it will try to first cast the string as a number, being a double, integer, or long. 
+```
+var1 = "4.5" // Rowdy sees this as a double
+print $type(var1)
+Double
+
+var1 = "1" + 4.5 - "5" // Rowdy computes this as 0.5
+
+var1 = concat 1, 2, 0.5 // var1 becomes "120.5" which is then cast to a double
+
+var1 = (concat 1, 2.33) - 0.33 // becomes 12.0
+```
+This functionality is used to easily convert strings to numbers and numbers to strings.
+Rowdy won't fail if the following occurs.
+```
+var1 = "Hello" + 12 // Double.NaN
+print $type(var1) // Double
 ```
 
 ### Runtime import
