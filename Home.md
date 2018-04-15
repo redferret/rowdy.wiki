@@ -14,13 +14,19 @@ You are able to import your own libraries by using the `import` keyword followed
 For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
 
 ### Data types
-There are many data types Rowdy is going to support, all arithmetic at the moment are made into doubles. 
+There are many data types Rowdy is going to support. 
 The keywords for the data types are `int double boolean long short byte bigint string`
 Rowdy also gives the ability to cast data types as well using the `as` keyword followed by the datatype. Any expression can be cast.
 ```
 print a as int
 print (4 + 6) as int
 ```
+
+But if you're not explicit Rowdy will cast for you but will cast as follows:
+Integer with Double, Result is Double
+Integer with Long, Result is Long
+Double with Long, Result is Long
+
 ### Print and Read statements
 
 `print "Hello World\n";`
