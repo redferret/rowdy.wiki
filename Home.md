@@ -94,14 +94,14 @@ const a = 100 // a is forever immutable until Rowdy finishes
 ```
 
 ### `main` function
-Every Rowdy program must have a main function to run. At the moment the interpreter can only bring in one file at a time.
+Every Rowdy program must have a main function to run
 
 ```
 func main(){
    // do something
 }
 ```
-Parameters come from the command prompt or shell when the interpreter is executed with a Rowdy program file and the program parameters
+Parameters come from the command prompt or shell when the interpreter is executed with a source file.
 ```
 func main(p1, p2, p3){
    // do something
@@ -131,12 +131,12 @@ Hello!
 exit
 ```
 
-To tell rowdy not to execute the line right away place two backslashes after the line. When a line is entered without the two backslashes all the code is executed as a single line of code
+To tell rowdy not to execute the line right away place two backslashes after the line. When a line is entered without the two backslashes all the code is executed
 ```
 f = func() { \\
  return "Multi line code" \\
 } // <---- Not entering two \\ terminates the entry of code and rowdy will build it, then execute it.
-print $f(), "\n"
+print $f(), ln
 Multi line code
 
 ```
