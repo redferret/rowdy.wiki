@@ -39,7 +39,7 @@ The above statement will read from the keyboard and return the input when the us
 `read var1, var2`
 
 ### Variables
-All variables are dynamically typed. All variables are statically scoped within a program file (which are global to all functions in the namespace of the file) as well as statically scoped to their functions.
+All variables are dynamically typed. All variables are statically scoped within a function but if the function is anonymous or declared dynamic then all variables are dynamically scoped unless you use the keyword `this`.
 
 ```
 func f1(){
@@ -54,21 +54,21 @@ Demo below shows the variables and their scope
 ```
 func f1(v1){
   v1 = 100
-  print v1, "\n" // 100
+  print v1, ln // 100
 }
 func f2() {
   v1 = 12
-  print v1, "\n" // 12
+  print v1, ln // 12
   $f1(v1)
-  print v1, "\n" // Still 12
+  print v1, ln // Still 12
 }
 
 func f3() {
   v5 = 10
-  print v5, "\n"
+  print v5, ln
   ff = func() {
     v5 = 23
-    print v5, "\n" // 23
+    print v5, ln // 23
   }
   $ff() // 23, v5 still belongs to f3
   ff = func() {
@@ -84,7 +84,7 @@ In order to make sure a variable is set or not you can use the built in function
 ```
 func f1(v1){
   if (isset v1) {
-    print v1, "\n"
+    print v1, ln
   }
 }
 ```
@@ -203,7 +203,7 @@ func myFunc (a, b){
 ```
 To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
 ```
-print $myfunc(1, 3), "\n" // Prints 4.0
+print $myfunc(1, 3), ln // Prints 4.0
 ```
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
@@ -228,7 +228,7 @@ func service(callback){
 }
 func main(){
   $service(func (msg) {
-    print "Callback: ", msg, "\n"
+    print "Callback: ", msg, ln
   })
 
   // Can also assign anonymous functions to variables
