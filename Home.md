@@ -33,6 +33,8 @@ Double with Long, Result is Long
 
 The above statement will print to the console "Hello World" on it's own line.
 
+There is also the helper `ln` which is a variable defined as `ln = "\n"`
+
 `read var1`
 
 The above statement will read from the keyboard and return the input when the user hits enter
@@ -47,7 +49,7 @@ func f1(){
    v1 = 100 // Still belongs to the rest of the scope in f1 and not just the loop
    break
   }
-  print v1, "\n" // v1 still exits even though we are no longer in the scope of the loop
+  print v1, ln // v1 still exits even though we are no longer in the scope of the loop
 }
 ```
 Demo below shows the variables and their scope
