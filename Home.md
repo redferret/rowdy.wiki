@@ -203,7 +203,7 @@ func myFunc (a, b){
    return a + b
 }
 ```
-To call a function you need to use the arrow symbol (->) in front of the function to tell rowdy to execute it.
+To call a function you need to use the arrow symbol $ in front of the function to tell rowdy to execute it.
 ```
 print $myfunc(1, 3), ln // Prints 4.0
 ```
