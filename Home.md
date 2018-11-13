@@ -148,6 +148,8 @@ Rowdy has two common control statements that every language has. ifs and loops e
 ```
 if (bool condition) {
    ...
+} else if {
+   ...
 } else {
    ...
 }
@@ -240,7 +242,7 @@ func main(){
   $anonymous("Anonymous")
 }
 ```
-Functions can recurse but functions like pow or exp, need to be looped as the recursion is similar to how Java will recurse. If the recursion is too deep a stack overflow will occur. 
+Functions can recurse but functions like pow or exponentials are already built in. 
 
 ### Scope
 Rowdy offers Dynamic and Static scope. By default functions that aren't anonymous are statically scoped unless explicitly specified with the keyword `dynamic`
