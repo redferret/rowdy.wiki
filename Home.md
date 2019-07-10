@@ -401,3 +401,38 @@ $println(concat "Took ", $runtime(func () {
 }, " ms to finish")
 
 ```
+
+### Native code for Rowdy
+Rowdy offers the ability to write native Java code. The `native` keyword is used when defining a function that is implemented in native Java. Some of the functions in the `core.rowdy` import are implemented with Java.
+
+In order to write native Java you need three main imports from Rowdy.
+```java
+import rowdy.JavaHookin;
+import rowdy.NativeJava;
+import rowdy.RowdyInstance;
+```
+The JavaHookin annotation is used to tell Rowdy that this method is the function being defined in Rowdy.
+The rule here is the method name must match the name of the function being defined in Rowdy.
+For instance for the following
+```java
+  @JavaHookin
+  public static NativeJava List() {
+    return (RowdyInstance instance, Object... params) -> {
+      return new LinkedList<>();
+    };
+  }
+```
+The function in Rowdy would be defined as `native func List()`
+The only part that does not matter are the parameters. The method will be empty and the parameters, if any provided, will be passed into the lambda `Object... params`.
+The `RowdyInstance instance` parameter is the current instance of Rowdy that is running. Methods such as `instance.setAsGlobal(idName, value);` can be used to allocate a global variable with the given id name and the value.
+If there is a function being passed into one of the parameters you can use the built in feature of the Rowdy instance to setup the callback by doing the following.
+```java
+BaseNode callback = (BaseNode) params[0];
+BaseNode function = instance.buildAndAllocateCallBack(instance, callback);
+List<Value> funcParams = new ArrayList<>();
+try {
+  instance.executeFunc(function, funcParams);
+} catch (ConstantReassignmentException ex) {
+}
+```
+That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java. 
