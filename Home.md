@@ -435,4 +435,6 @@ try {
 } catch (ConstantReassignmentException ex) {
 }
 ```
+After you're done build your project and include your built Jar in the directory of Rowdy under `bin`. You should also be able to see `RowdyLib` which is the library for some of the native Java code for the `core.rowdy` import.
+
 That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java. 
