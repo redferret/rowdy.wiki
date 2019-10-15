@@ -205,9 +205,9 @@ func myFunc (a, b){
    return a + b
 }
 ```
-To call a function you need to use the arrow symbol $ in front of the function to tell rowdy to execute it.
+To call a function you need to use the $ in front of the function to tell rowdy to execute it.
 ```
-print $myfunc(1, 3), ln // Prints 4.0
+print $ myfunc(1, 3), ln // Prints 4.0
 ```
 
 If a function doesn't have a return statement that function will always return a null value, since all functions must
