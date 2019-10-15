@@ -273,26 +273,35 @@ print a // 12
 Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
 ```
 // Build the array [0, 1, 2, 3]
-myArray = array(0, 1, 2, 3) // Returns it as an ArrayList implementation
+myArray = [0, 1, 2, 3] // Returns it as an ArrayList implementation
 
-// When building arrays each parameter is an expression, even anonymous function can be stored in arrays
-myArray = array("Some value", 10, (concat "This", " and ", "That"))
-functions = array(
+// When building arrays each parameter is an expression, even anonymous functions can be stored in arrays
+myArray = ["Some value", 10, (concat "This", " and ", "That")] 
+functions = [
        func () {
           print "f1"
        }, 
        func () {
           print "f2"
-       }); 
+       }] 
 ```
 To build a key-value array:
 ```
-myArray = array("key":"value", "function1": func () {print "func1"} );
+myArray = {"key":"value", "function1": func () {print "func1"}} 
 ```
 To access these arrays use the function $get from the core.rowdy import
 ```
 value = $get(fromArray, 0); // location 0
-anotherValue = $get(fromKeyValueArray, "Key");
+anotherValue = $get(fromKeyValueArray, "Key")
+
+You can also dereference the array or map
+
+print fromArray[0], ln
+print fromKeyValueArray["key"], ln
+
+fromArray[0] = "value" // can throw index out of bounds exception 
+
+
 ```
 There are other built in functions to handle arrays and maps.
 import "core.rowdy" contains a whole set of basic functions to work on maps and lists.
@@ -437,4 +446,10 @@ try {
 ```
 After you're done build your project and include your built Jar in the directory of Rowdy under `bin`. You should also be able to see `RowdyLib` which is the library for some of the native Java code for the `core.rowdy` import.
 
-That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java. 
+That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java.
+
+#### Java reflection
+There's a native function called java that takes an object, the name of three method to call on that function, an array that describes the methods parameter types and the values for the parameters.
+
+Str = "help" 
+print $java(Str, "length") 
