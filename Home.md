@@ -45,7 +45,7 @@ func f1(){
 }
 ```
 Demo below shows the variables and their scope
-```
+```js
 func f1(v1){
   v1 = 100
   print v1, ln // 100
@@ -75,7 +75,7 @@ func f3() {
 }
 ```
 In order to make sure a variable is set or not you can use the built in function `isset`. isset is a function which returns a boolean. Unlike print or read which are statements and don't return anything.
-```
+```js
 func f1(v1){
   if (isset v1) {
     print v1, ln
@@ -83,20 +83,20 @@ func f1(v1){
 }
 ```
 Variables can be declared as constant and will be immutable during the lifetime of Rowdy's execution
-```
+```js
 const a = 100 // a is forever immutable until Rowdy finishes
 ```
 
 ### `main` function
 Every Rowdy program must have a main function to run
 
-```
+```js
 func main(){
    // do something
 }
 ```
 Parameters come from the command prompt or shell when the interpreter is executed with a source file.
-```
+```js
 func main(p1, p2, p3){
    // do something
 }
@@ -111,7 +111,7 @@ java -jar rowdy.jar change 5.16 10
 You can also run rowdy without source files by just executing the jar
 This will place the interpreter in a continuous execution shell allowing you to enter one or more lines of code and execute them in real time. To terminate the current session type `exit`.
 
-```
+```js
 java -jar rowdy.jar
 
 var1 = 100 \\
@@ -126,7 +126,7 @@ exit
 ```
 
 To tell rowdy not to execute the line right away place two backslashes after the line. When a line is entered without the two backslashes all the code is executed
-```
+```js
 f = func() { \\
  return "Multi line code" \\
 } // <---- Not entering two \\ terminates the entry of code and rowdy will build it, then execute it.
@@ -137,7 +137,7 @@ Multi line code
 
 ### Control statements
 Rowdy has two common control statements that every language has. ifs and loops except for switches
-```
+```js
 if (bool condition) {
    ...
 } else if {
@@ -149,13 +149,13 @@ if (bool condition) {
 Parenthesis are optional for the bool condition. I won't go into specifics since this should be self-explanatory
 
 The loop below has a corresponding label or id which can be used to control the sequence with a break statement.
-```
+```js
 loop label: {
   print "Loop Forever?\n"
   break label; // Leave the loop 'label'
 }
 ```
-```
+```js
 loop outer: {
 print "Outer\n"
    loop inner: {
@@ -166,14 +166,14 @@ print "Outer\n"
 ```
 The labels are actually IDs initialized to 0 with the simple loop form `loop x: {}`
 You can change the value of the ID while iterating
-```
+```js
 loop x: {
   if (x >= 10) {break}
   x = x + 1
 }
 ```
 These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "core.rowdy"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
-```
+```js
 // i is the value for the loop
 $forLoop(0, 100, 1, func(i) {
  print i, " " // prints out 0, 1, 2, ... , 99
@@ -192,13 +192,13 @@ This implementation is much faster and should be used instead of the built in `l
 ### Functions
 Each function is statically scoped if declared in a source file unless marked as dynamic. All anonymous functions are dynamic. Parameters passed to it are pass-by-value. 
 
-```
+```js
 func myFunc (a, b){
    return a + b
 }
 ```
 To call a function you need to use the $ in front of the function to tell rowdy to execute it.
-```
+```js
 print $ myfunc(1, 3), ln // Prints 4.0
 ```
 
@@ -207,7 +207,7 @@ return a value this is just the result if nothing is returned.
 
 Functions can be assigned to variables and act as functions, this lets you setup callbacks
 
-```
+```js
 func func2(){
   print "Function 2\n"
 }
@@ -218,7 +218,7 @@ func main(){
 ```
 
 Creating callbacks is also possible with anonymous functions
-```
+```js
 func service(callback){
   $callback("Hello World!")
 }
@@ -238,11 +238,11 @@ Functions can recurse but functions like pow or exponentials are already built i
 
 ### Scope
 Rowdy offers Dynamic and Static scope. By default functions that aren't anonymous are statically scoped unless explicitly specified with the keyword `dynamic`
-```
+```js
 dynamic func f1() {}
 ```
 Anonymous functions are treated as dynamic unless the keyword `this` is used to tell rowdy that the scope is `this` function
-```
+```js
 a = 12
 f = func () {
  this.a = 10
@@ -263,7 +263,7 @@ print a // 12
 
 ### Arrays
 Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
-```
+```js
 // Build the array [0, 1, 2, 3]
 myArray = [0, 1, 2, 3] 
 empty = []
@@ -279,17 +279,17 @@ functions = [
        }] 
 ```
 To build a key-value map:
-```
+```js
 myMap = {"key":"value", "function1": func () {print "func1"}} 
 empty = {}
 ```
 To access these arrays or maps use the function $get from the core.rowdy import
-```
+```js
 value = $get(fromArray, 0); // location 0
 anotherValue = $get(fromMap, "Key")
 ```
 You can also dereference the array or map
-```
+```js
 print fromArray[0], ln
 print fromMap["key"], ln
 
@@ -299,7 +299,7 @@ fromMap["new key"] = "Rowdy"
 ```
 There are other built in functions to handle arrays and maps.
 import "core.rowdy" contains a whole set of basic functions to work on maps and lists.
-```
+```js
 list = $List() // returns an empty linked list data structure
 map = $Map() // returns an empty map
 
@@ -316,7 +316,7 @@ $size(list) // Returns the number of elements
 $size(map) // Returns the number of keys
 ```
 You can use a faster implementation of a for loop using `forEach(list, callback)`
-```
+```js
 $forEach(list, func(element) {
   // Do something with the element, can't remove them
 })
@@ -324,7 +324,7 @@ $forEach(list, func(element) {
 
 ### String manipulation
 The language comes with a few string statements that can be useful, such as `concat`, `slice`, and `strcmp`
-```
+```js
 print concat "These are ", "Concatenated", "\n"
 print "These are ", "Concatenated", "\n" // Equivalent to the above line
 
@@ -355,13 +355,13 @@ $println($isNotEmpty("Hello")) // true
 ### Arithmetic
 Rowdy lets the user work on doubles and integers without having to explicitly cast the types. However, longs and doubles being worked on together need to be cast accordingly to avoid precision losses. If a variable is an integer and you add a double to the value the result will be a double unless explicitly cast to an integer. If a variable is a long and it's added or subtracted from an integer the result will be a long to avoid precision losses.
 
-```
+```js
 print 1 + 4 ^ (5 - 2), "\n" // Evaluates to 1 + 4 ^ 3 => 1 + 64 => 65.0
 print (1 + 4) ^ (5 - 2), "\n" // Evaluates to 5 ^ 3 => 125.0
 print 5 % 10 + 1 // Evaluates to 6.0
 ```
 Rowdy has a built in function `round` which rounds up or down and truncates the rest based on the precision given to the method
-```
+```js
 v1 = 2.34432
 v2 = round v1, 2 // v2 becomes 2.34
 
@@ -370,7 +370,7 @@ v2 = round v1, 1 // v2 becomes 67.5
 v2 = round v1, 9 // v2 becomes 67.457123124
 ```
 Rowdy also allows numbers in strings to be worked on. Actually if Rowdy sees a string assigned to a variable it will try to first cast the string as a number, being a double, integer, or long. 
-```
+```js
 var1 = "4.5" // Rowdy sees this as a double
 print $type(var1)
 Double
@@ -383,7 +383,7 @@ var1 = (concat 1, 2.33) - 0.33 // becomes 12.0
 ```
 This functionality is used to easily convert strings to numbers and numbers to strings.
 Rowdy won't fail if the following occurs.
-```
+```js
 var1 = "Hello" + 12 // Double.NaN
 print $type(var1) // Double
 ```
@@ -392,7 +392,7 @@ print $type(var1) // Double
 Another helpful import from `core.rowdy` is the `runtime` function.
 This function measures in milliseconds how long it took for a function to finish execution.
 
-```
+```js
 $println(concat "Took ", $runtime(program), " ms to finish")
 
 // Since you can't pass parameters to the function being measured, yet, you can dynamically scope it like the following
@@ -445,7 +445,7 @@ That's pretty much it for wrapping a function call in Rowdy with native Java. Th
 #### Java reflection
 There's a native function called java that takes an object, the name of three method to call on that function, an array that describes the methods parameter types and the values for the parameters.
 
-```
+```js
 str1 = "hello" 
 print $java(str1, "length"), ln
 print $java(str1, "substring", ["java.lang.Integer", "java.lang.Integer"], 0, 2), ln
