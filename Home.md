@@ -2,7 +2,7 @@
 ## Rowdy Wiki
 
 ### Importing souces
-You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
+You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `rowdy.core` 
 For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
 
 ### Data types
@@ -172,7 +172,7 @@ loop x: {
   x = x + 1
 }
 ```
-These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "core.rowdy"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
+These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "rowdy.core"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
 ```js
 // i is the value for the loop
 $forLoop(0, 100, 1, func(i) {
@@ -389,7 +389,7 @@ print $type(var1) // Double
 ```
 
 ### Runtime import
-Another helpful import from `core.rowdy` is the `runtime` function.
+Another helpful import from `rowdy.core` is the `runtime` function.
 This function measures in milliseconds how long it took for a function to finish execution.
 
 ```js
@@ -438,7 +438,7 @@ try {
 } catch (ConstantReassignmentException ex) {
 }
 ```
-After you're done build your project and include your built Jar in the directory of Rowdy under `bin`. You should also be able to see `RowdyLib` which is the library for some of the native Java code for the `core.rowdy` import.
+After you're done build your project and include your built Jar in the directory of Rowdy under `bin`. You should also be able to see `RowdyLib` which is the library for some of the native Java code for the `rowdy.core` import.
 
 That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java.
 
