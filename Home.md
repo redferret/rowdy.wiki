@@ -35,7 +35,7 @@ The above statement will read from the keyboard and return the input when the us
 ### Variables
 All variables are dynamically typed. All variables are statically scoped within a function but if the function is anonymous or declared dynamic then all variables are dynamically scoped unless you use the keyword `this`.
 
-```
+```js
 func f1(){
   loop p: {
    v1 = 100 // Still belongs to the rest of the scope in f1 and not just the loop
