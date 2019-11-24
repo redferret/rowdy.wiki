@@ -1,15 +1,7 @@
 
 ## Rowdy Wiki
 
-### Reserved words
-```
-if else loop break concat slice strcmp print read return func true false round isset const array get const null
-```
-no longer used but still part of the language
-
-```then fi repeat```
-
-### Imports
+### Importing souces
 You are able to import your own libraries by using the `import` keyword followed by a string `"mylib.file"`. All libraries are in the `bin` directory along with Rowdy's core library `core.rowdy` 
 For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib.sourceFile"`
 
@@ -17,7 +9,7 @@ For a file path `bin/myLib/sourceFile` you would simply import as `import "myLib
 There are many data types Rowdy is going to support. 
 The keywords for the data types are `int double boolean long short byte bigint string`
 Rowdy also gives the ability to cast data types as well using the `as` keyword followed by the datatype. Any expression can be cast.
-```
+```js
 print a as int
 print (4 + 6) as int
 ```
