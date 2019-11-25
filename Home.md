@@ -281,12 +281,12 @@ print a // 12
 Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
 ```js
 // Build the array [0, 1, 2, 3]
-myArray = [0, 1, 2, 3] 
-empty = []
+myArray = new [0, 1, 2, 3] 
+empty = new []
 
 // When building arrays each parameter is an expression, even anonymous functions can be stored in arrays
-myArray = ["Some value", 10, (concat "This", " and ", "That")] 
-functions = [
+myArray = new ["Some value", 10, (concat "This", " and ", "That")] 
+functions = new [
        func () {
           print "f1"
        }, 
@@ -296,8 +296,8 @@ functions = [
 ```
 To build a key-value map:
 ```js
-myMap = {"key":"value", "function1": func () {print "func1"}} 
-empty = {}
+myMap = new {"key":"value", "function1": func () {print "func1"}} 
+empty = new {}
 ```
 To access these arrays or maps use the function $get from the core.rowdy import
 ```js
