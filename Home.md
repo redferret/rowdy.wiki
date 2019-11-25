@@ -456,7 +456,7 @@ public class <name of class> {
 }
 ```
 ### Native code for Rowdy
-Rowdy offers the ability to write native Java code. The `native` keyword is used when defining a function that is implemented in native Java. Some of the functions in the `core.rowdy` import are implemented with Java.
+Rowdy offers the ability to write native Java code. The `native` keyword is used when defining a function that is implemented in native Java. Some of the functions in the `rowdy.core` import are implemented with Java.
 
 In order to write native Java you need three main imports from Rowdy.
 ```java
