@@ -299,7 +299,7 @@ To build a key-value map:
 myMap = new {"key":"value", "function1": func () {print "func1"}} 
 empty = new {}
 ```
-To access these arrays or maps use the function $get from the core.rowdy import
+To access these arrays or maps use the function $get from the `rowdy.lists` or the `rowdy.core` import
 ```js
 value = $get(fromArray, 0); // location 0
 anotherValue = $get(fromMap, "Key")
@@ -314,7 +314,7 @@ fromMap["new key"] = "Rowdy"
 
 ```
 There are other built in functions to handle arrays and maps.
-import "core.rowdy" contains a whole set of basic functions to work on maps and lists.
+import "rowdy.core" contains a whole set of basic functions to work on maps and lists.
 ```js
 list = $List() // returns an empty linked list data structure
 map = $Map() // returns an empty map
@@ -350,7 +350,7 @@ str2 = "World!\n"
 str3 = concat str1, str2
 print str3
 
-// Slicing Strings using slice from core.rowdy
+// Slicing Strings using slice from 'rowdy.core'
 str4 = $slice(str3, 0, 5) // [0, 5)
 $println(str4)
 
