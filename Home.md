@@ -82,6 +82,22 @@ func f1(v1){
   }
 }
 ```
+Another alternative to `isset` is the Null Default test which can be used in two different ways.
+```js
+print is name ? // prints true if name is null or undefined
+print is name ? "No Name" // prints 'No Name' if name is null or undefined otherwise the value of the name is printed
+```
+This kind of test can be helpful for functions that need values in their parameters
+```js
+func addNums(a, b) { \\
+ return (is a? 0) + (is b? 0)
+}
+
+print $addNums // prints 0 since no values are defined
+print $addNums(3) // prints 3 because 3 + 0 = 3
+print $addNums(3, 2) // prints 5
+```
+
 Variables can be declared as constant and will be immutable during the lifetime of Rowdy's execution
 ```js
 const a = 100 // a is forever immutable until Rowdy finishes
