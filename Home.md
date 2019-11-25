@@ -404,7 +404,41 @@ $println(concat "Took ", $runtime(func () {
 }, " ms to finish")
 
 ```
+### Object Oriented Programming
+Rowdy offers the ability to create or define objects. 
+```js
+public class Person {
+ construct(name, age) { 
+  this.name = is name? "No Name"
+  this.age = is age? 0
+ }
 
+ public:
+  func rep() {
+   return concat this.name, " is ", this.age
+  }
+}
+
+func main() {
+ p1 = new Person // defaults are used
+ p2 = new Person("David", 33)
+}
+```
+Above is a basic example of an object called Person which holds data about the person's name and age. Both member variables are defined in the constructor using the keyword `this`. The `rep` function is an override for every object in Rowdy that allows you to return a string representation of the object.
+In the constructor it's important to note that it's possible that a name and age aren't given so the Null Default tests are used to ensure each member variable is setup correctly with some form of data.
+
+```js
+public class <name of class> { 
+ construct() { // constructor is optional
+ }
+
+ public:
+  a = 10 // these are evaluated first before the constructor is called
+  // functions and members are defined here to be public
+ private:
+  // functions and members are defined here to be private
+}
+```
 ### Native code for Rowdy
 Rowdy offers the ability to write native Java code. The `native` keyword is used when defining a function that is implemented in native Java. Some of the functions in the `core.rowdy` import are implemented with Java.
 
