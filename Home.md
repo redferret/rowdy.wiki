@@ -266,8 +266,9 @@ f = func () {
 } 
 $f()
 print a // 12
-
-// Same as above but made formally by binding `a` to the dynamic scope of `f`. This should be used in place of the keyword `this` because if `f` is passed into an object or class function and later executed Rowdy will complain that you are trying to execute an unsafe function for using the keyword `this` outside of a class.
+```
+Same as above but made formally by binding `a` to the scope of `f`. This should be used in place of the keyword `this` because if `f` is passed into an object or class function and later executed Rowdy will complain that you are trying to execute an unsafe function for using the keyword `this` outside of a class.
+```js
 f = func() <a> {
  a = 10
  print a // 10
