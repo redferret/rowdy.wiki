@@ -229,7 +229,7 @@ func func2(){
 }
 func main(){
   func1 = func2
-  $func1() // calls func2's code
+  $func1 // calls func2's code
 }
 ```
 
@@ -267,15 +267,17 @@ f = func () {
 $f()
 print a // 12
 
-// Same as above but made formally
-f = func(a) {
+// Same as above but made formally by binding `a` to the dynamic scope of `f`. This should be used in place of the keyword `this` because if `f` is passed into an object or class function and later executed Rowdy will complain that you are trying to execute an unsafe function for using the keyword `this` outside of a class.
+f = func() <a> {
  a = 10
  print a // 10
 }
-$f()
+
+$f
 print a // 12
 
 ```
+Depending on the scope if you are inside a class the keyword `this` points to the current instance of that object, otherwise the scope is the current instance of the function.
 
 ### Arrays
 Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
@@ -440,7 +442,7 @@ func main() {
  p2 = new Person("David", 33)
 }
 ```
-Above is a basic example of an object called Person which holds data about the person's name and age. Both member variables are defined in the constructor using the keyword `this`. The `rep` function is an override for every object in Rowdy that allows you to return a string representation of the object.
+Above is a basic example of an object called Person which holds data about the person's name and age. Both member variables are defined in the constructor using the keyword `this`. All member variables have to be pointed to using the keyword `this` otherwise Rowdy will think you are looking for a variable in the current function. The `rep` function is an override for every object in Rowdy that allows you to return a string representation of the object exact behavior as `toString` in Java.
 In the constructor it's important to note that it's possible that a name and age aren't given so the Null Default tests are used to ensure each member variable is setup correctly with some form of data.
 
 ```js
