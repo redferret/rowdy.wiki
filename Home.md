@@ -496,11 +496,11 @@ After you're done build your project and include your built Jar in the directory
 That's pretty much it for wrapping a function call in Rowdy with native Java. This allows you to wrap already built methods and libraries for Rowdy and you can even have a native function in Rowdy call a native method in Java.
 
 #### Java reflection
-There's a native function called java that takes an object, the name of three method to call on that function, an array that describes the methods parameter types and the values for the parameters.
+There's a native function called java that takes an object, the name of the method to call on that object, an array that describes the method's parameter types and the values for the parameters.
 
 ```js
 str1 = "hello" 
 print $java(str1, "length"), ln
 print $java(str1, "substring", ["java.lang.Integer", "java.lang.Integer"], 0, 2), ln
 ```
-Although this is easier than writing native java code it isn't going to be the most efficient way of calling java code from Rowdy.
+Although this is easier than writing native java code it isn't going to be the most efficient way of calling java code from Rowdy so if this is being called many times through the lifetime of your program it's best to wrap it as native java.
