@@ -72,6 +72,13 @@ func f3() {
   $ff()
   // ff will have it's own v5 now
   print v5 // still 23
+
+  // You can also bind variables to dynamic functions with < >
+  ff2 = func() <v5> {
+    v5 = 555
+    print v5 // 555
+  }
+  print v5 // 23
 }
 ```
 In order to make sure a variable is set or not you can use the built in function `isset`. isset is a function which returns a boolean. Unlike print or read which are statements and don't return anything.
