@@ -137,8 +137,8 @@ This will place the interpreter in a continuous execution shell allowing you to 
 ```js
 java -jar rowdy.jar
 
-var1 = 100 \\
-var2 = 400 \\
+var1 = 100 ..
+var2 = 400 ..
 print var1, " ", var2
 100 400
 
@@ -148,11 +148,11 @@ Hello!
 exit
 ```
 
-To tell rowdy not to execute the line right away place two backslashes after the line. When a line is entered without the two backslashes all the code is executed
+To tell rowdy not to execute the line right away place two `..` after the line. When a line is entered without the two `..` all the code is executed
 ```js
-f = func() { \\
- return "Multi line code" \\
-} // <---- Not entering two \\ terminates the entry of code and rowdy will build it, then execute it.
+f = func() { ..
+ return "Multi line code" ..
+} // <---- Not entering two .. terminates the entry of code and rowdy will build it, then execute it.
 print $f(), ln
 Multi line code
 
@@ -162,14 +162,14 @@ Multi line code
 Rowdy has two common control statements that every language has. ifs and loops except for switches
 ```js
 if (bool condition) {
-   ...
+   // Do Something
 } else if {
-   ...
+   // Do Something else
 } else {
-   ...
+   // if all false do this
 }
 ```
-Parenthesis are optional for the bool condition. I won't go into specifics since this should be self-explanatory
+Parenthesis are optional for the bool condition.
 
 The loop below has a corresponding label or id which can be used to control the sequence with a break statement.
 ```js
@@ -195,7 +195,7 @@ loop x: {
   x = x + 1
 }
 ```
-These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "rowdy.core"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, becareful to pick the correct incremental value.
+These loops are quite slow if you iterate over many times. If you find yourself needing a better loop you can `import "rowdy.core"` for the function `forLoop(I, F, inc, callback)` I is that initial value of the for loop, F is the value to iterate to. The mathematical inclusion is [I, F) or if I > F then it's [F, I]. inc is the increment value and finally the callback is the function that is the body of the loop. Rowdy won't check bounds or for infinite loops, be careful to pick the correct incremental value.
 ```js
 // i is the value for the loop
 $forLoop(0, 100, 1, func(i) {
@@ -213,11 +213,16 @@ $forLoop(0, 100, 1, func() {
 This implementation is much faster and should be used instead of the built in `loop` 
 
 ### Functions
-Each function is statically scoped if declared in a source file unless marked as dynamic. All anonymous functions are dynamic. Parameters passed to it are pass-by-value. 
+Each function is statically scoped if declared in a source file unless marked as dynamic. All anonymous functions are dynamic. Parameters passed to it are pass-by-value and variables can be statically bound to anonymous functions. 
 
 ```js
 func myFunc (a, b){
    return a + b
+}
+c = 10
+func myFunc (a, b) <c> { // bind a new `c` to this function
+   c = 1
+   return a + b + c
 }
 ```
 To call a function you need to use the $ in front of the function to tell rowdy to execute it.
@@ -288,7 +293,7 @@ print a // 12
 Depending on the scope if you are inside a class the keyword `this` points to the current instance of that object, otherwise the scope is the current instance of the function.
 
 ### Arrays
-Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. 
+Rowdy can build two types of arrays, a normal array or ArrayList in Java and a key-value HashMap. the keyword new is optional
 ```js
 // Build the array [0, 1, 2, 3]
 myArray = new [0, 1, 2, 3] 
