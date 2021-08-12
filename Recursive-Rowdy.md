@@ -18,7 +18,7 @@ Each time a function is executed it is placed on a call stack. Each function has
 It's easy to determine that a series of functions are recursing by just analyzing the current call stack.
 
 callstack = [f1, f2, f3, f4, f1, f2, f4, f1]
-You can see here `f1` has been called three times now and this means there are now three different frames that save the state of each call for `f1`.
+You can see here `f1` has been called three times now and this means there are now three different frames that save the state of each call for `f1`. This means there is some form of recursion happening here in the program. There is no way to determine though if this program is going to be guaranteed to cause a stack overflow or even a non-terminating state.
 
 ### Solution 1
 
