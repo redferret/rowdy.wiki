@@ -14,7 +14,7 @@ The image below shows a program that _could_ terminate but there are areas where
 
 ## Problem statement
 
-Each time a function is executed it is placed on a call stack. Each function has it's own symbol table and this is an issue as well. The stack itself is just a stack of functions. But this could get too large and memory could be completely eaten after just a few hundred function calls deep. There's no real easy way to analyze a program to determine if the program is self recursive as well. That is to say, is it possible that a program could be weakly connected yet still have a strongly connected sub-graph that never terminates and could cause a stack overflow?
+Each time a function is executed it is placed on a call stack. Each function has it's own symbol table and this is an issue as well. The stack itself is just a stack of functions. But this could get too large and memory could be completely eaten after just a few hundred function calls deep. There's no real easy way to analyze a program to determine if the program is self recursive as well. Is it possible that a program could be weakly connected yet still have a strongly connected sub-graph that never terminates and could cause a stack overflow?
 It's easy to determine that a series of functions are recursing by just analyzing the current call stack.
 
 callstack = [f1, f2, f3, f4, f1, f2, f4, f1]
