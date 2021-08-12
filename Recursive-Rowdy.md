@@ -65,12 +65,19 @@ To fix the above `factorial` function to be tail-recursive we need to think abou
 ```js
 func fact_tr(n, acc) {
   if n == 0 { return acc } // this is the real return statement that terminates the execution.
-  
   return $fact_tr(n - 1, acc * n) // this return statement is a mock
 }
 
 ```
 a1. Make sure there is a way to terminate a recursive function, if there is no return statement, regardless of a set of conditions, always throw a `NonTerminatedSequenceExpection` before the program runs.
+
+```js
+func fact_tr(n, acc) {
+  return $fact_tr(n - 1, acc * n) // this return statement is a mock
+}
+```
+Above will always throw this exception. There is no real way to escape this sequence. 
+
 
 1. Identify the formal parameters and allocate them in the stack frame
 2. Identify the last statement and use the expressions for each parameter and store those into a list of expressions
