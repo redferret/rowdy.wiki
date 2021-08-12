@@ -86,6 +86,21 @@ Above will always throw this exception. There is no real way to escape this sequ
 5. Continue to execute the function until a return statement is found.
 6. if there is a value to be returned, use that ID to pull the current value from the symbol table and return it to the origin of the invocation.
 
+### Why do this?
+
+```js
+func factorial(n) {
+  acc = 1
+  while (n > 0) {
+    acc *= n
+    n -= 1
+  }
+  return acc
+}
+```
+
+Above is an iterative conversion from a recursive one. This is not as elegant as the first one that pretends to be recursive.
+Plus it would be faster anyways since it is implemented natively and not in Rowdy.
 
 ### Analyzer notes
 ```
