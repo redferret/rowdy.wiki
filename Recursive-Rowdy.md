@@ -68,6 +68,13 @@ func fact_tr(n, acc) {
   
   return $fact_tr(n - 1, acc * n) // this return statement is a mock
 }
+// Or 
+func fact_tr(n) <acc = 1> {
+  if n == 0 { return acc } // this is the real return statement that terminates the execution.
+  
+  return $fact_tr(n - 1, acc * n) // this return statement is a mock
+}
+
 ```
 
 
