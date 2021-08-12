@@ -27,7 +27,7 @@ You can see here `f1` has been called three times now and this means there are n
 ### Solution 1
 
 - Remove the symbol table from the `Function` class. This is too heavy-weighted for memory usage. 
-- Instead of an actual stack of functions, create a `CallStack` class that allows `StackFrames` to be pushed on as a linked list. There will still be a representation of a stack but not as an array data structure either. Each frame does track a function though be we decouple the function from having a table of its own.
+- Instead of an actual stack of functions, create a `CallStack` class that allows `StackFrames` to be pushed on as a linked list. There will still be a representation of a stack but not as an array data structure either. Each frame does track a function and decouple the function from having a table of its own.
 - Optimize to find tail-recursive functions and execute them differently.
 
 The basic purpose of a call stack is to track where the sequence currently is and to save state to the previous function call. The `StackFrame` would track the sequence by caching variables in a single symbol table with a naming scheme. 
