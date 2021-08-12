@@ -1,11 +1,11 @@
 ## Project planning and problem break-down
 
 Rowdy is a simple language and has a simple implementation. However it does not have a way to detect a recursive function. This could be a good way to warn the developer that a function may recurse forever, creating a sequence trap. Similar to a `while true` loop with no break statement. Implement a simple analyzer that should construct a directed graph representation of function calls in a program and determine if that graph is strongly connected or has sub-graphs that are strongly connected. 
-
+***
 In the example image below there is a program that enters always in `main` but it enters an infinite loop once `f1` is called. This program in a non-terminating program. This is of course the halting problem but we aren't trying to really determine if a program can halt or not but just to identify recursion.
 
 <img width="288" alt="Screen Shot 2021-08-12 at 9 39 02 AM" src="https://user-images.githubusercontent.com/18402261/129226339-2e071886-3a66-46dd-b2a0-34ddf6bb7099.png">
-
+***
 The image below shows a program that _could_ terminate but there are areas where it may cause a stack overflow as the program continues to execute. (keep in mind that the edges are showing a function call, that means if `f1` calls `f2` the sequence could return back to the original caller. Hence why this program may cause a stack overflow.
 
 <img width="337" alt="Screen Shot 2021-08-12 at 9 40 22 AM" src="https://user-images.githubusercontent.com/18402261/129226571-6854e654-ee19-4bf1-88ac-d2b07ead508a.png">
