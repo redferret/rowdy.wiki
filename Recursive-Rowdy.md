@@ -121,3 +121,7 @@ func recurse(p) {
   }
 }
 ```
+
+## Important resources
+[BFS and DFS algorithms](https://www.techiedelight.com/check-given-graph-strongly-connected-not/)
+[Tail recursion](https://www.geeksforgeeks.org/tail-recursion/)
