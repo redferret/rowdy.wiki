@@ -31,16 +31,38 @@ This is fine for normal program execution and some mild recursion but it still c
 The analyzer could be used to ID functions that have the last statement as a recursive call. 
 
 This is an example of a non-tail-recursive function because there is a state that needs to be remembered in order to do the full calculation.
-```
+```js
 func factorial(n) {
   if n == 0 { return 1 }
   return n * $factorial(n - 1)
 }
 ```
 
+This is an example of a tail-recursive function because there is no need to save the previous state of the function call. The analyzer can mark the function as such so that when the function is called the `StackFrame` will know how to update the variable `n` and instead of recursing it will just be an iterative process and not a recursive one.
+The example below the analyzer can just enter an iterative loop that will execute `ex1` and the symbol table won't need to recreate the variable `n` and will just effectively update `n` equivalent to `n = n - 1` for each function call. When the function terminates at the `return` statement there is no need to cycle through any call stack, as there is no call stack, and just return back to `main`.
 
-
+```js
+func ex1(n) {
+  if n < 0 { return }
+  print '.'
+  $ex1(n - 1)
+}
 ```
+
+To fix the above `factorial` function to be tail-recursive we need to think about the problem by using the arguments only to calculate and accumulate your values. You can see this is equivalent to doing `n = n - 1` and `acc = acc * n` each time the function is executed. However notice that the compiler would need to identify which return statement is actually terminating this process. This is simple, combine the two. Any return statement that is not the last statement is the one that actually terminates the sequence and it's return value is the value we want to really return. The last statement in this function being also a return statement is just a mock return statement and the interpreter can just ignore it or even remove it. 
+
+```js
+func fact_tr(n, acc) {
+  if n == 0 { return acc } // this is the real return statement that terminates the execution.
+  
+  return $fact_tr(n - 1, acc * n) // this return statement is a mock
+}
+```
+
+
+
+### Analyzer notes
+
 // Defined as a sequence trap, there is no way to escape
 func recurse() {
   $recurse()
