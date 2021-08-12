@@ -70,6 +70,8 @@ func fact_tr(n, acc) {
 }
 
 ```
+a1. Make sure there is a way to terminate a recursive function, if there is no return statement, regardless of a set of conditions, always throw a `NonTerminatedSequenceExpection` before the program runs.
+
 1. Identify the formal parameters and allocate them in the stack frame
 2. Identify the last statement and use the expressions for each parameter and store those into a list of expressions
 3. Execute the function's statement list minus the last statement
