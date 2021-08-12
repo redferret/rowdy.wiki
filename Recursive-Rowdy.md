@@ -70,7 +70,12 @@ func fact_tr(n, acc) {
 }
 
 ```
-
+1. Identify the formal parameters and allocate them in the stack frame
+2. Identify the last statement and use the expressions for each parameter and store those into a list of expressions
+3. Execute the function's statement list minus the last statement
+4. Update the parameters (The current formal parameters) with the given expression list.
+5. Continue to execute the function until a return statement is found.
+6. if there is a value to be returned, use that ID to pull the current value from the symbol table and return it to the origin of the invocation.
 
 
 ### Analyzer notes
