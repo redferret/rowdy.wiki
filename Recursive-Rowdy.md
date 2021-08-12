@@ -14,20 +14,27 @@ The image below shows a program that _could_ terminate but there are areas where
 
 ## Problem statement
 
-Each time a function is executed it is placed on a call stack. Each function has it's own symbol table and this is the issue. The stack itself is just a stack of functions. But this could get too large and memory could be completely eaten after just a few hundred function calls. 
+Each time a function is executed it is placed on a call stack. Each function has it's own symbol table and this is an issue as well. The stack itself is just a stack of functions. But this could get too large and memory could be completely eaten after just a few hundred function calls deep. There's no real easy way to analyze a program to determine if the program is self recursive as well. That is to say, is it possible that a program could be weakly connected yet still have a strongly connected sub-graph that never terminates and could cause a stack overflow?
+It's easy to determine that a series of functions are recursing by just analyzing the current call stack.
+
+callstack = [f1, f2, f3, f4, f1, f2, f4, f1]
+You can see here `f1` has been called three times now and this means there are now three different frames that save the state of each call for `f1`.
 
 ### Solution 1
 
-- Trim off the function having a symbol table. This may be too heavy weighted. 
-- Instead of an actual stack of functions, create a `CallStack` that creates `StackFrames`. There will still be a representation of a stack.
-- Optimize to find tail-recursive functions
+- Remove the symbol table from the `Function` class. This is too heavy-weighted for memory usage. 
+- Instead of an actual stack of functions, create a `CallStack` class that allows `StackFrames` to be pushed on as a linked list. There will still be a representation of a stack but not as an array data structure.
+- Optimize to find tail-recursive functions and execute them differently.
 
 The basic purpose of a call stack is to track where the sequence currently is and to save state to the previous function call. The `StackFrame` would track the sequence by caching variables in a single symbol table with a naming scheme. 
-When the program is booted up the first `StackFrame` is created with the `main` function.
+When the program is booted up the first `StackFrame` is created with the `main` function and its variables.
 
-Given a variable `v1` declared in a function called `f1`, when `f1` is executed from `main` a new `StackFrame` is created for `f1`, however if for instance `f1` recurses then there won't be another `StackFrame` created, instead the `StackFrame` would keep track of the call number and use it to create new variables the are identified for that frame.
+Given a variable `v1` declared in a function called `f1`, when `f1` is executed from `main` a new `StackFrame` is created for `f1`, however if for instance `f1` recurses without tail-recursion then there won't be another `StackFrame` created, instead the `StackFrame` would keep track of the call number for `f1` and use it to create new variables the are identified with that frame.
 
-This is fine for normal program execution and some mild recursion but it still can blow up when a recursive function happens.
+This is fine for normal program execution and some mild recursion but it still can blow up when a recursive function happens deeply, many variables with the same name would be created using the call number and still eat up all the memory but it would still be more efficient than the current call stack model. The symbol table also needs a better data structure with both fast insertion and lookup but also expand naturally. A Hash table is a terrible implementation as it stands due to the underlying implementation of it. An AVL Tree or red-black tree could allow for this kind of fast reactive behavior of quick lookup, allocation, and allowing the table to grow and shrink without sacrificing  CPU time to expand the table.
+
+## Tail-Recursion
+
 The analyzer could be used to ID functions that have the last statement as a recursive call. 
 
 This is an example of a non-tail-recursive function because there is a state that needs to be remembered in order to do the full calculation.
